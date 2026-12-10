@@ -90,11 +90,11 @@ colors: {
             <div class="flex justify-between items-center h-20">
                 <!-- Logo & Nama Masjid -->
                 <a href="#beranda" class="flex items-center gap-3 group" aria-label="Masjid Jami At-Taufiq — kembali ke beranda">
-                    <img src="logo.png" alt="Logo Masjid Jami At-Taufiq" width="453" height="324"
-                         class="h-14 sm:h-16 w-auto shrink-0 group-hover:scale-105 transition-transform">
-                    <span class="hidden xl:block border-l border-slate-200 pl-3">
-                        <span class="block text-sm font-bold text-emerald-950 leading-tight">Lubang Buaya</span>
-                        <span class="block text-xs font-medium text-slate-500">Cipayung, Jakarta Timur</span>
+                    <img src="logo.png" alt="Logo Masjid Jami At-Taufiq" width="603" height="665"
+                         class="h-14 sm:h-[4.25rem] w-auto shrink-0 group-hover:scale-105 transition-transform">
+                    <span class="block lg:hidden xl:block border-l border-slate-200 pl-3">
+                        <span class="block text-sm font-bold text-emerald-950 leading-tight">Masjid Jami At-Taufiq</span>
+                        <span class="block text-xs font-medium text-slate-500">Lubang Buaya, Jakarta Timur</span>
                     </span>
                 </a>
 
@@ -853,7 +853,7 @@ colors: {
                 <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-4">
                         <div class="bg-white rounded-2xl px-3 py-2 shadow-md ring-1 ring-amber-300/40 shrink-0">
-                            <img src="logo.png" alt="Logo Masjid Jami At-Taufiq" width="453" height="324" loading="lazy" class="h-14 w-auto">
+                            <img src="logo.png" alt="Logo Masjid Jami At-Taufiq" width="603" height="665" loading="lazy" class="h-16 w-auto">
                         </div>
                         <div>
                             <span class="block text-lg font-extrabold text-white">Masjid Jami At-Taufiq</span>
@@ -1194,7 +1194,7 @@ colors: {
         // Isi sheetCsvUrl dengan tautan "Publikasikan ke web" (format CSV) dari tab "Ringkasan"
         // pada file Google Sheet. Bila kosong atau gagal dimuat, situs memakai nilai cadangan di bawah.
         const DANA_CONFIG = {
-            sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSoqiEMKWSIZZYN8MPDVbHGqGYzTlJXvtfHdgyABsw_G_RqATMtcjIAbADOw7pJGw/pub?gid=1998924386&single=true&output=csv',      // contoh: 'https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=0&single=true&output=csv'
+            sheetCsvUrl: '',      // contoh: 'https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=0&single=true&output=csv'
             target: 425000000,    // nilai cadangan
             terkumpul: null,      // nilai cadangan; null = bagian perolehan disembunyikan
             diperbarui: ''        // nilai cadangan, format 'tahun-bulan-tanggal', contoh '2026-12-10'
