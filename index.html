@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjid Jami At-Taufiq — Lubang Buaya, Jakarta Timur</title>
+    <meta name="description" content="Situs resmi Masjid Jami At-Taufiq, Lubang Buaya, Cipayung, Jakarta Timur: jadwal sholat hari ini, jadwal kajian rutin, program wakaf perluasan lahan, rekening infaq BSI, QRIS, dan kontak pengurus DKM.">
+    <meta name="theme-color" content="#064e3b">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Masjid Jami At-Taufiq">
+    <meta property="og:title" content="Masjid Jami At-Taufiq — Lubang Buaya, Jakarta Timur">
+    <meta property="og:description" content="Jadwal sholat, kajian rutin, dan program wakaf perluasan lahan Masjid Jami At-Taufiq, Lubang Buaya, Jakarta Timur.">
+    <!-- Setelah situs online, tambahkan: og:url dan og:image dengan alamat lengkap (https://domain-anda/logo.png) -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Mosque",
+      "name": "Masjid Jami At-Taufiq",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Pala No. 120, RT.7/RW.2, Lubang Buaya, Kec. Cipayung",
+        "addressLocality": "Jakarta Timur",
+        "addressRegion": "DKI Jakarta",
+        "postalCode": "13810",
+        "addressCountry": "ID"
+      }
+    }
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            900: '#022c22',
+                            950: '#011c16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pola geometris Islami halus untuk latar belakang */
+        .islamic-pattern {
+            background-color: #022c22;
+            background-image: radial-gradient(#065f46 1px, transparent 1px), radial-gradient(#065f46 1px, #022c22 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        /* Animasi halus untuk notifikasi toast */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-pulse, .toast-enter { animation: none; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGASI ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Nama Masjid -->
+                <a href="#beranda" class="flex items-center gap-3 group" aria-label="Masjid Jami At-Taufiq — kembali ke beranda">
+                    <img src="logo.png" alt="Logo Masjid Jami At-Taufiq" width="453" height="324"
+                         class="h-14 sm:h-16 w-auto shrink-0 group-hover:scale-105 transition-transform">
+                    <span class="hidden xl:block border-l border-slate-200 pl-3">
+                        <span class="block text-sm font-bold text-emerald-950 leading-tight">Lubang Buaya</span>
+                        <span class="block text-xs font-medium text-slate-500">Cipayung, Jakarta Timur</span>
+                    </span>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#beranda" class="hover:text-emerald-800 transition-colors">Beranda</a>
+                    <a href="#jadwal-sholat" class="hover:text-emerald-800 transition-colors">Jadwal Sholat</a>
+                    <a href="#kajian" class="hover:text-emerald-800 transition-colors">Kajian & Kegiatan</a>
+                    <a href="#perluasan" class="hover:text-emerald-800 transition-colors flex items-center gap-1.5 text-emerald-800">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Program Perluasan
+                    </a>
+                    <a href="#rekening" class="hover:text-emerald-800 transition-colors">Rekening Infaq</a>
+                    <a href="#kontak" class="hover:text-emerald-800 transition-colors">Lokasi & Kontak</a>
+                </nav>
+
+                <!-- Tombol Aksi & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#perluasan" class="hidden sm:inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-all">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-amber-400"></i>
+                        <span>Wakaf Sekarang</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Beranda</a>
+            <a href="#jadwal-sholat" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Jadwal Sholat</a>
+            <a href="#kajian" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Kajian & Kegiatan</a>
+            <a href="#perluasan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-800 bg-emerald-50/70">Program Perluasan (Wakaf)</a>
+            <a href="#rekening" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Rekening Infaq & QRIS</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Lokasi & Kontak DKM</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative islamic-pattern text-white overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32">
+        <!-- Cahaya dekoratif halus -->
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-emerald-700/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Kolom Kiri: Sambutan & Informasi Utama -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/90 border border-emerald-700/60 text-amber-300 text-xs sm:text-sm font-semibold">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Pusat Ibadah, Dakwah & Ukhuwah Islamiyah</span>
+                    </div>
+
+                    <p class="font-arabic text-2xl sm:text-3xl text-amber-300/95 tracking-wide">
+                        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+                    </p>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                        Selamat Datang di <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-200 to-emerald-200">
+                            Masjid Jami At-Taufiq
+                        </span>
+                    </h1>
+
+                    <p class="text-emerald-100/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Memakmurkan masjid dengan kajian rutin jamaah, pembinaan generasi Qur'ani, serta ikhtiar bersama mewujudkan perluasan lahan ibadah di Lubang Buaya, Cipayung, Jakarta Timur.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#perluasan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-amber-500/20 transition-all">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                            <span>Wakaf Perluasan Lahan</span>
+                        </a>
+                        <a href="#rekening" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700 text-white font-semibold px-6 py-3.5 rounded-2xl transition-all">
+                            <i data-lucide="qr-code" class="w-5 h-5 text-amber-300"></i>
+                            <span>Infaq via QRIS & BSI</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Waktu Live & Highlight Sholat Berikutnya -->
+                <div class="lg:col-span-5">
+                    <div class="bg-emerald-900/75 backdrop-blur-md border border-emerald-700/60 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-emerald-800 pb-4 mb-5">
+                            <div class="flex items-center gap-2 text-emerald-200 text-sm font-medium">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                                <span>Kota Jakarta Timur</span>
+                            </div>
+                            <span id="live-date" class="text-xs font-medium text-emerald-300 bg-emerald-950/60 px-3 py-1 rounded-full">
+                                Memuat tanggal...
+                            </span>
+                        </div>
+
+                        <div class="text-center py-3">
+                            <p class="text-xs uppercase tracking-widest text-emerald-300 font-semibold mb-1">Waktu Indonesia Barat (WIB)</p>
+                            <div id="live-clock" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white tabular-nums">
+                                00:00:00
+                            </div>
+                        </div>
+
+                        <div class="mt-5 bg-emerald-950/80 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-amber-300 font-semibold uppercase tracking-wider block">Menuju Waktu Sholat</span>
+                                <span id="next-prayer-name" class="text-xl font-bold text-white">Ashar</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="next-prayer-time" class="text-2xl font-extrabold text-amber-400 tabular-nums block">15:12</span>
+                                <span id="next-prayer-countdown" class="text-xs text-emerald-300">Memuat hitung mundur...</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex items-center justify-between text-xs text-emerald-300">
+                            <span id="prayer-source-status" class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                Memuat jadwal sholat…
+                            </span>
+                            <button id="refresh-prayer-btn" class="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 font-semibold transition-colors">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Segarkan</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== JADWAL SHOLAT HARIAN (FLOATING CARD) ==================== -->
+    <section id="jadwal-sholat" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="clock" class="w-5 h-5 text-emerald-700"></i>
+                        <span>Jadwal Sholat Hari Ini — Jakarta Timur</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Wilayah Lubang Buaya, Kec. Cipayung & sekitarnya</p>
+                </div>
+                <span id="hijri-date" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+                    <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                    <span>1448 H / 2026 M</span>
+                </span>
+            </div>
+
+            <p id="prayer-fallback-note" class="hidden mb-4 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                Jadwal belum tersinkron, yang tampil adalah jadwal cadangan dan bisa berbeda dari hari ini. Tekan <strong>Segarkan</strong> di bagian atas halaman untuk memuat ulang.
+            </p>
+            <div id="prayer-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                <!-- Diisi dinamis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROGRAM UTAMA: PERLUASAN LAHAN MASJID (WAKAF) ==================== -->
+    <section id="perluasan" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">
+                    Program Utama • 1448 H / 2026 M
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                    Penghimpunan Wakaf & Donasi Perluasan Lahan Masjid At-Taufiq
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Penyelesaian Legalitas & Pembebasan Lahan Seluas <strong>75 m²</strong> untuk Kenyamanan Ibadah Jamaah
+                </p>
+                <blockquote class="pt-2 font-serif italic text-emerald-800 text-base sm:text-lg font-medium">
+                    “Investasi Akhirat, Menghadirkan Amal Jariyah yang Tiada Terputus”
+                </blockquote>
+            </div>
+
+            <!-- Konten Utama Perluasan: Galeri Kondisi & Kalkulator Wakaf -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Kolom Kiri (7 Kolom): Visualisasi Kondisi Lahan & Rincian Target -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Kartu Ringkasan Target & Paket Wakaf -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-gradient-to-br from-emerald-900 to-emerald-950 text-white rounded-3xl p-6 shadow-md relative overflow-hidden">
+                            <div class="absolute -right-4 -bottom-4 opacity-10">
+                                <i data-lucide="target" class="w-28 h-28"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 block mb-1">Total Target Dana</span>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">Rp 425.000.000</div>
+                            <p class="text-xs text-emerald-200 mt-2">Pembebasan lahan & penyelesaian legalitas tanah masjid</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm relative overflow-hidden">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 block mb-1">Paket Wakaf Lahan (Total 75 m²)</span>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">Rp 6.100.000 <span class="text-sm font-semibold text-slate-500">/ m²</span></div>
+                            <p class="text-xs text-slate-500 mt-2">Tersedia paket per meter persegi atau <strong>Infaq Seikhlasnya</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Progres dana: tampil otomatis setelah DANA_TERKUMPUL diisi di bagian JavaScript -->
+                    <div id="wakaf-progress" class="hidden bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+                        <div class="flex items-end justify-between gap-3 mb-3">
+                            <div>
+                                <span class="text-xs font-semibold text-slate-500 block">Dana terkumpul</span>
+                                <span id="progress-collected" class="text-xl sm:text-2xl font-extrabold text-emerald-800">Rp 0</span>
+                            </div>
+                            <span id="progress-percent" class="text-sm font-bold text-amber-700">0%</span>
+                        </div>
+                        <div id="progress-track" role="progressbar" aria-label="Progres dana wakaf perluasan lahan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-3 rounded-full bg-slate-100 overflow-hidden">
+                            <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-700 to-amber-500 transition-all duration-700" style="width:0%"></div>
+                        </div>
+                        <p class="mt-2.5 text-xs text-slate-500">
+                            <span id="progress-remaining"></span>
+                            <span id="progress-updated"></span>
+                        </p>
+                    </div>
+
+                    <!-- Galeri Visual Kondisi Masjid & Lahan Perluasan (Berdasarkan Flyer) -->
+                    <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                                <i data-lucide="image" class="w-5 h-5 text-emerald-700"></i>
+                                <span>Kondisi Eksisting & Lahan Perluasan</span>
+                            </h3>
+                            <button onclick="openFlyerModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition-colors">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                <span>Lihat Flyer Resmi</span>
+                            </button>
+                        </div>
+
+                        <!-- Grid 3 Foto Dokumentasi + Preview Flyer -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <!-- Kartu 1: Lahan Rumah yang Akan Dibebaskan -->
+                            <div class="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+                                <div class="relative aspect-[16/10] bg-emerald-950 overflow-hidden">
+                                    <img src="Flyer.jpg" loading="lazy" decoding="async" alt="Lahan Rumah yang Akan Dibebaskan di Samping Masjid At-Taufiq"
+                                         class="w-full h-full object-cover object-[35%_30%] group-hover:scale-105 transition-transform duration-500"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <!-- Fallback Ilustrasi SVG Lahan 75 m2 -->
+                                    <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-emerald-800 to-emerald-950 text-white">
+                                        <i data-lucide="home" class="w-10 h-10 text-amber-400 mb-2"></i>
+                                        <span class="text-sm font-bold">Lahan Rumah ± 75 m²</span>
+                                        <span class="text-xs text-emerald-200">Tepat di samping bangunan utama Masjid At-Taufiq</span>
+                                    </div>
+                                    <span class="absolute top-2.5 left-2.5 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+                                        Target Pembebasan (75 m²)
+                                    </span>
+                                </div>
+                                <div class="p-3.5">
+                                    <h4 class="font-bold text-sm text-slate-900">Lahan & Rumah di Samping Masjid</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Bangunan rumah yang berbatasan langsung dengan Masjid Jami At-Taufiq akan dibebaskan untuk perluasan ruang utama sholat.</p>
+                                </div>
+                            </div>
+
+                            <!-- Kartu 2: Kondisi Jamaah Saat Sholat Meluber ke Tenda -->
+                            <div class="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+                                <div class="relative aspect-[16/10] bg-emerald-950 overflow-hidden">
+                                    <img src="Flyer.jpg" loading="lazy" decoding="async" alt="Kondisi Jamaah Saat Sholat di Tenda Luar Masjid At-Taufiq"
+                                         class="w-full h-full object-cover object-[50%_44%] group-hover:scale-105 transition-transform duration-500"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <!-- Fallback Ilustrasi SVG Jamaah -->
+                                    <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-amber-700 to-emerald-900 text-white">
+                                        <i data-lucide="users" class="w-10 h-10 text-amber-300 mb-2"></i>
+                                        <span class="text-sm font-bold">Kondisi Jamaah Saat Sholat</span>
+                                        <span class="text-xs text-amber-100">Kapasitas dalam penuh sehingga jamaah menggunakan tenda halaman</span>
+                                    </div>
+                                    <span class="absolute top-2.5 left-2.5 bg-amber-500 text-emerald-950 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+                                        Urgensi Perluasan
+                                    </span>
+                                </div>
+                                <div class="p-3.5">
+                                    <h4 class="font-bold text-sm text-slate-900">Kondisi Jamaah Saat Sholat</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Saat Sholat Jumat, Tarawih, dan Hari Raya, kapasitas masjid tidak mencukupi sehingga jamaah harus sholat di bawah tenda luar.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banner Ajakan Flyer -->
+                        <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <div class="p-2 rounded-xl bg-emerald-800 text-amber-400 shrink-0 mt-0.5">
+                                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-emerald-950">Mari Bersama Wujudkan Perluasan Masjid At-Taufiq</p>
+                                    <p class="text-xs text-emerald-800 mt-0.5">Setiap meter persegi tanah yang diwakafkan insyaAllah mengalirkan pahala jariyah sepanjang masa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 Kolom): Kalkulator Wakaf & Konfirmasi WhatsApp -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white border-2 border-emerald-800/15 rounded-3xl p-6 sm:p-7 shadow-xl">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Kalkulator & Niat Wakaf</h3>
+                                <p class="text-xs text-slate-500">Hitung paket luas lahan atau donasi seikhlasnya</p>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Cepat Luas Meter Persegi -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                                    Pilih Paket Wakaf Lahan (Rp 6.100.000 / m²)
+                                </label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <button type="button" onclick="selectWakafPreset(0.25, this)" class="wakaf-preset-btn py-2.5 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-emerald-700 hover:bg-emerald-50 transition-all">
+                                        0,25 m²
+                                    </button>
+                                    <button type="button" onclick="selectWakafPreset(0.5, this)" class="wakaf-preset-btn py-2.5 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-emerald-700 hover:bg-emerald-50 transition-all">
+                                        0,5 m²
+                                    </button>
+                                    <button type="button" onclick="selectWakafPreset(1, this)" class="wakaf-preset-btn py-2.5 px-2 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-xs font-bold text-emerald-900 transition-all">
+                                        1 m²
+                                    </button>
+                                    <button type="button" onclick="selectWakafPreset(2, this)" class="wakaf-preset-btn py-2.5 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-emerald-700 hover:bg-emerald-50 transition-all">
+                                        2 m²
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Input Luas Custom atau Nominal Bebas -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="wakaf-area" class="block text-xs font-semibold text-slate-600 mb-1">Luas Lahan (m²)</label>
+                                    <input type="number" id="wakaf-area" step="0.1" min="0" value="1"
+                                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                </div>
+                                <div>
+                                    <label for="wakaf-amount" class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label>
+                                    <input type="number" id="wakaf-amount" step="10000" min="10000" value="6100000"
+                                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                </div>
+                            </div>
+
+                            <!-- Display Total Terformat -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
+                                <span class="text-xs font-semibold text-slate-500">Total Niat Wakaf / Infaq:</span>
+                                <span id="wakaf-total-display" class="text-xl font-extrabold text-emerald-800">Rp 6.100.000</span>
+                            </div>
+
+                            <!-- Nama Pewakaf & Pilihan Pengurus DKM -->
+                            <div>
+                                <label for="donor-name" class="block text-xs font-semibold text-slate-600 mb-1">Nama Pewakaf / Hamba Allah</label>
+                                <input type="text" id="donor-name" placeholder="Contoh: Kel. Bpk Ahmad / Hamba Allah"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                            </div>
+
+                            <div>
+                                <label for="dkm-recipient" class="block text-xs font-semibold text-slate-600 mb-1">Konfirmasi ke Panitia DKM</label>
+                                <select id="dkm-recipient" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                    <option value="6287841751512">Ustadz Didi Imron R (0878 4175 1512)</option>
+                                    <option value="6282246358282">Bpk Ibrahim (0822 4635 8282)</option>
+                                    <option value="6281389915500">Ustadz H. Muh Hasbi (0813 8991 5500)</option>
+                                    <option value="6282123368500">Bpk Jaenudin Akhmad (0821 2336 8500)</option>
+                                    <option value="6281296125556">Ustadz Arif Ramadani (0812 9612 5556)</option>
+                                    <option value="6282113316254">Bpk H. Wardana (0821 1331 6254)</option>
+                                </select>
+                            </div>
+
+                            <!-- Tombol Aksi -->
+                            <div class="pt-1 space-y-2.5">
+                                <button type="button" onclick="sendWakafWhatsApp()"
+                                        class="w-full flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition-all">
+                                    <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
+                                    <span>Konfirmasi Wakaf via WhatsApp</span>
+                                </button>
+                                <a href="#rekening" class="w-full flex items-center justify-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                                    <i data-lucide="credit-card" class="w-4 h-4"></i>
+                                    <span>Lihat Rekening BSI & Barcode QRIS di Bawah</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== JADWAL & AGENDA KAJIAN RUTIN ==================== -->
+    <section id="kajian" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+                        Syiar & Dakwah Rutin
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+                        Jadwal Kajian & Kegiatan Masjid
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-2xl">
+                        Terbuka untuk seluruh warga dan jamaah Masjid Jami At-Taufiq di lingkungan Lubang Buaya & sekitarnya.
+                    </p>
+                </div>
+
+                <!-- Filter Kategori Kajian -->
+                <div class="flex flex-wrap gap-2" id="kajian-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white transition-all">
+                        Semua Agenda
+                    </button>
+                    <button type="button" data-filter="ahad" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                        Ahad
+                    </button>
+                    <button type="button" data-filter="senin" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                        Senin
+                    </button>
+                    <button type="button" data-filter="jumat" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                        Jum'at
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Agenda Kajian -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="kajian-grid">
+                <!-- Agenda 1: Pengajian Bapak-Bapak -->
+                <div data-day="ahad" class="kajian-card group bg-slate-50 hover:bg-white border border-slate-200 hover:border-emerald-300 rounded-3xl p-6 transition-all hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                                Setiap Ahad Pagi
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2">Pengajian Bapak-Bapak</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Kajian rutin pembinaan keislaman, fiqih ibadah sehari-hari, serta mempererat silaturahmi antar jamaah bapak-bapak.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-bold text-emerald-800">
+                        <i data-lucide="sunrise" class="w-4 h-4 text-amber-600"></i>
+                        <span>Waktu: Ba'da Sholat Subuh</span>
+                    </div>
+                </div>
+
+                <!-- Agenda 2: Pengajian Ibu-Ibu -->
+                <div data-day="senin" class="kajian-card group bg-slate-50 hover:bg-white border border-slate-200 hover:border-emerald-300 rounded-3xl p-6 transition-all hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">
+                                Setiap Hari Senin
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-amber-500 text-emerald-950 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="heart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2">Pengajian Ibu-Ibu</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Majelis taklim muslimah, tadarus Al-Qur'an, dan kajian keluarga sakinah bagi jamaah ibu-ibu lingkungan masjid.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-bold text-emerald-800">
+                        <i data-lucide="sun" class="w-4 h-4 text-amber-600"></i>
+                        <span>Waktu: Ba'da Sholat Dzuhur</span>
+                    </div>
+                </div>
+
+                <!-- Agenda 3: Pengajian Anak-Anak -->
+                <div data-day="senin" class="kajian-card group bg-slate-50 hover:bg-white border border-slate-200 hover:border-emerald-300 rounded-3xl p-6 transition-all hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-900 text-xs font-extrabold">
+                                Setiap Hari Senin
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-700 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2">Pengajian Anak-Anak</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Pembelajaran membaca Al-Qur'an (Iqra & Juz Amma), hafalan doa harian, serta penanaman akhlak mulia sejak dini.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-bold text-emerald-800">
+                        <i data-lucide="sunset" class="w-4 h-4 text-amber-600"></i>
+                        <span>Waktu: Ba'da Sholat Maghrib</span>
+                    </div>
+                </div>
+
+                <!-- Agenda 4: Kegiatan Jum'at Berkah -->
+                <div data-day="jumat" class="kajian-card group bg-slate-50 hover:bg-white border border-slate-200 hover:border-emerald-300 rounded-3xl p-6 transition-all hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-emerald-800 text-amber-300 text-xs font-extrabold">
+                                Setiap Jum'at Pagi
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-950 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="hand-heart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2">Kegiatan Jum'at Berkah</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Program berbagi sarapan pagi & sedekah subuh penuh berkah untuk jamaah sholat subuh dan masyarakat sekitar.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-bold text-emerald-800">
+                        <i data-lucide="coffee" class="w-4 h-4 text-amber-600"></i>
+                        <span>Waktu: Ba'da Sholat Subuh</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REKENING INFAQ & WAKAF DIGITAL (QRIS & BSI) ==================== -->
+    <section id="rekening" class="py-16 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+                    Saluran Resmi Donasi & Wakaf
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+                    Rekening Infaq & QRIS Masjid
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Salurkan infaq terbaik maupun wakaf perluasan lahan Masjid Jami At-Taufiq melalui transfer Bank Syariah Indonesia atau scan kode QRIS resmi.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Kartu 1: Transfer Bank Syariah Indonesia (BSI) -->
+                <div class="lg:col-span-6 flex flex-col justify-between bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block">Transfer Bank Syariah</span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Bank Syariah Indonesia (BSI)</h3>
+                            </div>
+                            <!-- Badge Logo BSI -->
+                            <div class="px-4 py-2 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 font-extrabold text-lg tracking-tight">
+                                BSI
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 text-white rounded-2xl p-6 shadow-inner relative overflow-hidden">
+                            <div class="absolute right-4 top-4 opacity-15">
+                                <i data-lucide="landmark" class="w-20 h-20"></i>
+                            </div>
+                            <span class="text-xs uppercase tracking-widest text-emerald-300 font-semibold block mb-2">Nomor Rekening Resmi</span>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <span id="rekening-bsi" class="text-2xl sm:text-3xl font-extrabold tracking-wider text-amber-400 tabular-nums select-all">
+                                    7393750067
+                                </span>
+                                <button type="button" onclick="copyText('7393750067', 'Nomor Rekening BSI')"
+                                        class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2 rounded-xl backdrop-blur-sm transition-all">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-300"></i>
+                                    <span>Salin Rekening</span>
+                                </button>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+                                <div>
+                                    <span class="text-emerald-300 text-xs block">Atas Nama:</span>
+                                    <span class="font-bold text-white text-base">Masjid At Taufiq</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-xs bg-amber-500/20 text-amber-300 px-3 py-1 rounded-lg font-semibold self-start sm:self-end">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                    Rekening Resmi DKM
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-3 text-sm text-slate-600">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+                                <p>Peruntukan: <strong>Wakaf Perluasan Lahan & Pengembangan Masjid At-Taufiq</strong> serta operasional kemakmuran masjid.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+                                <p>Mohon mencantumkan keterangan <em>"Wakaf Lahan"</em> atau <em>"Infaq Masjid"</em> saat melakukan transfer dan konfirmasi ke pengurus DKM.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="copyText('7393750067', 'Nomor Rekening BSI 7393750067')"
+                                class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Salin No. Rekening BSI</span>
+                        </button>
+                        <a href="#kontak" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-3 px-4 rounded-xl text-sm transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-700"></i>
+                            <span>Konfirmasi Transfer</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kartu 2: QRIS Nasional (GPN) MASJID AT TAUFIQ -->
+                <div class="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block">Satu QRIS Untuk Semua</span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">QRIS Nasional (GPN)</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-black tracking-wider">QRIS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-black tracking-wider">GPN</span>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-12 gap-6 items-center">
+                            <!-- Container Barcode QRIS -->
+                            <div class="sm:col-span-6 flex flex-col items-center">
+                                <div onclick="openQrisModal()" class="cursor-pointer group relative bg-white border-2 border-slate-200 hover:border-emerald-700 rounded-2xl p-3.5 shadow-sm transition-all text-center w-full max-w-[230px]">
+                                    <p class="text-xs font-extrabold text-slate-900 tracking-tight">MASJID AT TAUFIQ</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 mb-2">NMID: ID1026648980971</p>
+
+                                    <!-- Gambar asli barcode-wakaf.jpeg; bila gagal dimuat, tampil pesan (bukan QR pengganti) -->
+                                    <div class="relative aspect-square w-full bg-white rounded-xl overflow-hidden flex items-center justify-center border border-slate-100">
+                                        <img src="barcode-wakaf.jpeg" alt="QRIS Masjid At Taufiq"
+                                             class="w-full h-full object-cover object-[50%_54%] group-hover:scale-105 transition-transform"
+                                             onerror="this.style.display='none'; document.getElementById('qris-fallback-box').classList.remove('hidden');">
+                                        <div id="qris-fallback-box" class="hidden p-3 text-center text-xs text-slate-600">Gambar QRIS belum termuat. Silakan transfer ke rekening BSI atau muat ulang halaman.</div>
+                                    </div>
+
+                                    <span class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 group-hover:underline">
+                                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                                        <span>Klik untuk Perbesar QRIS</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Detail Merchant & Cara Bayar -->
+                            <div class="sm:col-span-6 space-y-4">
+                                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-1.5">
+                                    <div>
+                                        <span class="text-[11px] text-slate-500 block">Nama Merchant:</span>
+                                        <span class="text-sm font-extrabold text-slate-900">MASJID AT TAUFIQ</span>
+                                    </div>
+                                    <div class="pt-1 border-t border-slate-200/60 flex items-center justify-between">
+                                        <div>
+                                            <span class="text-[11px] text-slate-500 block">NMID:</span>
+                                            <span class="text-xs font-bold text-slate-800 font-mono">ID1026648980971</span>
+                                        </div>
+                                        <button type="button" onclick="copyText('ID1026648980971', 'NMID QRIS')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900">
+                                            Salin
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <p class="text-xs font-bold text-slate-800 uppercase tracking-wider">Cara Infaq dengan QRIS:</p>
+                                    <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">
+                                        <li>Buka aplikasi <strong>M-Banking</strong> atau <strong>E-Wallet</strong> (BSI Mobile, Livin, BCA, GoPay, OVO, DANA, ShopeePay).</li>
+                                        <li>Pilih menu <strong>Scan QRIS</strong> lalu arahkan ke kode QR di samping.</li>
+                                        <li>Pastikan nama tujuan tertera <strong>MASJID AT TAUFIQ</strong>, masukkan nominal & konfirmasi bayar.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>Standar Pembayaran Nasional</span>
+                        <button type="button" onclick="openQrisModal()" class="font-bold text-emerald-800 hover:underline">
+                            Layar Penuh →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ALAMAT, PETA LOKASI & KONTAK DKM ==================== -->
+    <section id="kontak" class="py-16 lg:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <!-- Kolom Kiri: Alamat & Peta Google Maps -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+                            Lokasi Masjid
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Alamat & Peta Lokasi
+                        </h2>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-800 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Masjid Jami At-Taufiq</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mt-1">
+                                    Jl. Pala No. 120, RT.7/RW.2, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13810
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Embed Google Maps Responsif -->
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 aspect-[16/10] bg-slate-200">
+                            <iframe
+                                title="Peta Lokasi Masjid Jami At-Taufiq Lubang Buaya"
+                                src="https://maps.google.com/maps?q=Jl.%20Pala%20No.%20120,%20RT.7/RW.2,%20Lubang%20Buaya,%20Kec.%20Cipayung,%20Kota%20Jakarta%20Timur%2013810&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Pala+No.+120,+RT.7/RW.2,+Lubang+Buaya,+Kec.+Cipayung,+Kota+Jakarta+Timur,+Daerah+Khusus+Ibukota+Jakarta+13810"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i data-lucide="navigation" class="w-4 h-4 text-amber-400"></i>
+                                <span>Buka di Google Maps</span>
+                            </a>
+                            <button type="button"
+                                    onclick="copyText('Jl. Pala No. 120, RT.7/RW.2, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13810', 'Alamat Masjid')"
+                                    class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Salin Alamat</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Daftar Kontak Informasi & Konfirmasi DKM -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
+                            Layanan Jamaah & Konfirmasi Wakaf
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Informasi & Kontak Pengurus DKM
+                        </h2>
+                        <p class="text-sm text-slate-600">
+                            Silakan hubungi pengurus DKM & Panitia Perluasan Lahan Masjid Jami At-Taufiq di bawah ini untuk informasi kegiatan maupun konfirmasi wakaf/infaq.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4" id="dkm-contacts-grid">
+                        <!-- Diisi oleh JavaScript agar rapi dan konsisten -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-emerald-950 text-emerald-200 pt-14 pb-8 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-emerald-900/80">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white rounded-2xl px-3 py-2 shadow-md ring-1 ring-amber-300/40 shrink-0">
+                            <img src="logo.png" alt="Logo Masjid Jami At-Taufiq" width="453" height="324" loading="lazy" class="h-14 w-auto">
+                        </div>
+                        <div>
+                            <span class="block text-lg font-extrabold text-white">Masjid Jami At-Taufiq</span>
+                            <span class="block text-xs text-emerald-400">Lubang Buaya • Cipayung • Jakarta Timur</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-emerald-300/80 leading-relaxed">
+                        Jl. Pala No. 120, RT.7/RW.2, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13810.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Menu Cepat</h4>
+                    <ul class="space-y-2 text-sm text-emerald-300/90">
+                        <li><a href="#jadwal-sholat" class="hover:text-amber-300 transition-colors">Jadwal Sholat Jakarta Timur</a></li>
+                        <li><a href="#kajian" class="hover:text-amber-300 transition-colors">Jadwal Kajian Rutin</a></li>
+                        <li><a href="#perluasan" class="hover:text-amber-300 transition-colors">Program Perluasan Lahan</a></li>
+                        <li><a href="#rekening" class="hover:text-amber-300 transition-colors">Rekening BSI & QRIS</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-2.5">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Rekening Wakaf & Infaq</h4>
+                    <div class="bg-emerald-900/60 border border-emerald-800 rounded-2xl p-4 space-y-1">
+                        <span class="text-xs text-emerald-300 block">Bank Syariah Indonesia (BSI)</span>
+                        <span class="text-lg font-extrabold text-amber-400 tracking-wider block">7393750067</span>
+                        <span class="text-xs text-white font-medium block">a.n. Masjid At Taufiq</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-400">
+                <p>© 1448 H / 2026 M Dewan Kemakmuran Masjid (DKM) Masjid Jami At-Taufiq. Hak Cipta Dilindungi.</p>
+                <p class="font-arabic text-base text-amber-300/90">جَزَاكُمُ اللَّهُ خَيْرًا كَثِيرًا</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PERBESAR QRIS ==================== -->
+    <div id="qris-modal" role="dialog" aria-modal="true" aria-label="QRIS Masjid At Taufiq" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'qris-modal')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+            <button type="button" onclick="closeModal('qris-modal')" aria-label="Tutup Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center space-y-2 mb-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">QR Code Standar Pembayaran Nasional</span>
+                <h3 class="text-xl font-extrabold text-slate-900">MASJID AT TAUFIQ</h3>
+                <p class="text-xs font-mono text-slate-500">NMID : ID1026648980971</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-center">
+                <img src="barcode-wakaf.jpeg" alt="Kartu QRIS Masjid At Taufiq" class="max-h-[60vh] w-auto rounded-xl object-contain"
+                     onerror="this.style.display='none'; document.getElementById('qris-modal-fallback').classList.remove('hidden');">
+                <div id="qris-modal-fallback" class="hidden p-6 text-center text-sm text-slate-600">Gambar QRIS belum termuat. Silakan transfer ke rekening BSI atau muat ulang halaman.</div>
+            </div>
+            <p class="text-center text-xs text-slate-500 mt-4">
+                Scan menggunakan aplikasi M-Banking atau E-Wallet berlogo QRIS.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL FLYER RESMI PERLUASAN ==================== -->
+    <div id="flyer-modal" role="dialog" aria-modal="true" aria-label="Flyer resmi penghimpunan wakaf" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'flyer-modal')">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl relative">
+            <button type="button" onclick="closeModal('flyer-modal')" aria-label="Tutup Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 z-10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-base font-extrabold text-slate-900 mb-3 pr-8">Flyer Resmi Penghimpunan Wakaf & Donasi (1448 H / 2026 M)</h3>
+            <div class="bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center max-h-[75vh]">
+                <img src="Flyer.jpg" alt="Flyer Penghimpunan Wakaf Masjid At-Taufiq" class="max-h-[72vh] w-auto object-contain"
+                     onerror="this.parentElement.innerHTML='<div class=\'p-8 text-center text-sm text-slate-600\'>File gambar <strong>Flyer.jpg</strong> belum tersedia di direktori yang sama. Semua informasi dari flyer telah ditampilkan lengkap pada bagian Program Perluasan.</div>'">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIVITAS ==================== -->
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // 1. MENU MOBILE TOGGLE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function setMobileMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        }
+        mobileMenuBtn.addEventListener('click', () => {
+            setMobileMenu(mobileMenu.classList.contains('hidden'));
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+
+        // 2. TOAST NOTIFICATION HELPER (PENGGANTI ALERT)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter pointer-events-auto flex items-center gap-2.5 bg-emerald-950 text-white border border-emerald-700 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-amber-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 3. FUNGSI SALIN TEKS KE CLIPBOARD
+        async function copyText(text, label) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = text;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    if (!ok) throw new Error('copy failed');
+                }
+                showToast(`${label} berhasil disalin!`);
+            } catch (err) {
+                showToast(`Gagal menyalin ${label}. Salin manual ya.`);
+            }
+        }
+
+        // 4. JADWAL SHOLAT JAKARTA TIMUR & JAM LIVE WIB
+        // Data fallback akurat untuk Jakarta Timur (Cipayung / Lubang Buaya)
+        let currentPrayerTimes = {
+            Subuh: '04:12',
+            Dzuhur: '11:48',
+            Ashar: '15:13',
+            Maghrib: '17:58',
+            Isya: '19:13'
+        };
+
+        const prayerIcons = {
+            Subuh: 'sunrise',
+            Dzuhur: 'sun',
+            Ashar: 'cloud-sun',
+            Maghrib: 'sunset',
+            Isya: 'moon-star'
+        };
+
+        const HIJRI_MONTHS = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir',
+                              'Rajab', "Sya'ban", 'Ramadhan', 'Syawal', "Dzulqa'dah", 'Dzulhijjah'];
+        let prayerDateKey = '';
+
+        // Tanggal hari ini menurut WIB (bukan zona waktu perangkat), format dd, mm, yyyy
+        function jakartaDateParts() {
+            const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(new Date());
+            const get = type => parts.find(p => p.type === type).value;
+            return { dd: get('day'), mm: get('month'), yyyy: get('year') };
+        }
+        function jakartaDateKey() {
+            const { dd, mm, yyyy } = jakartaDateParts();
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function getJakartaNow() {
+            // Mengambil waktu Jakarta (Asia/Jakarta, UTC+7) secara akurat
+            const nowStr = new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' });
+            return new Date(nowStr);
+        }
+
+        function updateClockAndNextPrayer() {
+            const now = getJakartaNow();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('live-clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // Format Tanggal Indonesia
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' };
+            document.getElementById('live-date').textContent = new Date().toLocaleDateString('id-ID', options);
+
+            // Hitung Waktu Sholat Berikutnya
+            const currentTotalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const entries = Object.entries(currentPrayerTimes);
+            let nextName = entries[0][0];
+            let nextTime = entries[0][1];
+            let diffSeconds = 0;
+            let found = false;
+
+            for (const [name, timeStr] of entries) {
+                const [h, m] = timeStr.split(':').map(Number);
+                const prayerSec = h * 3600 + m * 60;
+                if (prayerSec > currentTotalSeconds) {
+                    nextName = name;
+                    nextTime = timeStr;
+                    diffSeconds = prayerSec - currentTotalSeconds;
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                // Jika sudah lewat Isya, menuju Subuh esok hari
+                const [h, m] = entries[0][1].split(':').map(Number);
+                const subuhSec = h * 3600 + m * 60;
+                diffSeconds = (24 * 3600 - currentTotalSeconds) + subuhSec;
+            }
+
+            const remH = Math.floor(diffSeconds / 3600);
+            const remM = Math.floor((diffSeconds % 3600) / 60);
+            const remS = diffSeconds % 60;
+
+            document.getElementById('next-prayer-name').textContent = nextName;
+            document.getElementById('next-prayer-time').textContent = nextTime + ' WIB';
+            document.getElementById('next-prayer-countdown').textContent = remH > 0
+                ? `${remH} jam ${remM} menit lagi`
+                : `${remM} menit ${String(remS).padStart(2, '0')} detik lagi`;
+
+            // Muat ulang jadwal otomatis bila tanggal (WIB) sudah berganti
+            if (prayerDateKey && prayerDateKey !== jakartaDateKey()) {
+                prayerDateKey = '';
+                fetchJakartaTimurPrayerTimes(false);
+            }
+
+            renderPrayerCards(nextName);
+        }
+
+        let lastHighlightedPrayer = '';
+        function renderPrayerCards(nextPrayerName) {
+            if (lastHighlightedPrayer === nextPrayerName && document.getElementById('prayer-cards-grid').children.length > 0) {
+                return;
+            }
+            lastHighlightedPrayer = nextPrayerName;
+            const grid = document.getElementById('prayer-cards-grid');
+            grid.innerHTML = '';
+
+            Object.entries(currentPrayerTimes).forEach(([name, time]) => {
+                const isNext = name === nextPrayerName;
+                const card = document.createElement('div');
+                card.className = isNext
+                    ? 'rounded-2xl p-4 bg-gradient-to-br from-emerald-800 to-emerald-950 text-white shadow-md ring-2 ring-amber-400 transition-all'
+                    : 'rounded-2xl p-4 bg-slate-50 border border-slate-200/80 text-slate-800 hover:border-emerald-300 transition-all';
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider ${isNext ? 'text-amber-300' : 'text-slate-500'}">${name}</span>
+                        <i data-lucide="${prayerIcons[name]}" class="w-4 h-4 ${isNext ? 'text-amber-400' : 'text-emerald-700'}"></i>
+                    </div>
+                    <div class="text-2xl font-extrabold tabular-nums ${isNext ? 'text-white' : 'text-slate-900'}">${time}</div>
+                    <span class="text-[11px] mt-1 inline-block ${isNext ? 'text-emerald-200 font-semibold' : 'text-slate-500'}">
+                        ${isNext ? '● Waktu Berikutnya' : 'WIB • Jakarta Timur'}
+                    </span>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Ambil Jadwal Sholat Real-Time via API Aladhan (Koordinat Lubang Buaya, Jakarta Timur: -6.2925, 106.9056, Kemenag RI method=20)
+        async function fetchJakartaTimurPrayerTimes(manualRefresh = false) {
+            const statusEl = document.getElementById('prayer-source-status');
+            try {
+                const { dd, mm, yyyy } = jakartaDateParts();
+                const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=-6.2925&longitude=106.9056&method=20`;
+
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network error');
+                const data = await response.json();
+
+                if (data && data.data && data.data.timings) {
+                    const t = data.data.timings;
+                    currentPrayerTimes = {
+                        Subuh: t.Fajr.slice(0, 5),
+                        Dzuhur: t.Dhuhr.slice(0, 5),
+                        Ashar: t.Asr.slice(0, 5),
+                        Maghrib: t.Maghrib.slice(0, 5),
+                        Isya: t.Isha.slice(0, 5)
+                    };
+                    if (data.data.date && data.data.date.hijri) {
+                        const h = data.data.date.hijri;
+                        document.getElementById('hijri-date').innerHTML = `
+                            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                            <span>${h.day} ${HIJRI_MONTHS[h.month.number - 1] || h.month.en} ${h.year} H</span>
+                        `;
+                    }
+                    lastHighlightedPrayer = '';
+                    prayerDateKey = jakartaDateKey();
+                    document.getElementById('prayer-fallback-note').classList.add('hidden');
+                    updateClockAndNextPrayer();
+                    statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sesuai metode Kemenag RI • Jakarta Timur`;
+                    if (manualRefresh) showToast('Jadwal sholat diperbarui!');
+                } else {
+                    throw new Error('Format data tidak dikenali');
+                }
+            } catch (e) {
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Jadwal cadangan (belum tersinkron)`;
+                document.getElementById('prayer-fallback-note').classList.remove('hidden');
+                if (manualRefresh) showToast('Gagal memuat jadwal. Menampilkan jadwal cadangan.');
+            }
+        }
+
+        document.getElementById('refresh-prayer-btn').addEventListener('click', () => {
+            fetchJakartaTimurPrayerTimes(true);
+        });
+
+        // Jalankan jam & sinkronisasi jadwal sholat
+        updateClockAndNextPrayer();
+        setInterval(updateClockAndNextPrayer, 1000);
+        fetchJakartaTimurPrayerTimes(false);
+
+        // 5. KALKULATOR WAKAF PERLUASAN LAHAN (RP 6.100.000 / M2)
+        const PRICE_PER_M2 = 6100000;
+        const areaInput = document.getElementById('wakaf-area');
+        const amountInput = document.getElementById('wakaf-amount');
+        const totalDisplay = document.getElementById('wakaf-total-display');
+
+        function formatRupiah(num) {
+            return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        const PRESET_ON = ['border-2', 'border-emerald-700', 'bg-emerald-50', 'text-emerald-900'];
+        const PRESET_OFF = ['border', 'border-slate-200', 'text-slate-700'];
+        function setActivePreset(btn) {
+            document.querySelectorAll('.wakaf-preset-btn').forEach(b => {
+                b.classList.remove(...PRESET_ON);
+                b.classList.add(...PRESET_OFF);
+            });
+            if (btn) {
+                btn.classList.remove(...PRESET_OFF);
+                btn.classList.add(...PRESET_ON);
+            }
+        }
+
+        // ISI bagian ini untuk menampilkan bar progres di bagian Program Perluasan.
+        // Selama DANA_TERKUMPUL bernilai null, bar progres tidak ditampilkan.
+        const DANA_TARGET = 425000000;
+        const DANA_TERKUMPUL = null;      // contoh: 125000000
+        const DANA_DIPERBARUI = '';       // contoh: '10 Desember 2026'
+        function renderWakafProgress() {
+            if (DANA_TERKUMPUL === null || DANA_TERKUMPUL === undefined) return;
+            const pct = Math.min(100, Math.max(0, (DANA_TERKUMPUL / DANA_TARGET) * 100));
+            document.getElementById('progress-collected').textContent = formatRupiah(DANA_TERKUMPUL);
+            document.getElementById('progress-percent').textContent = pct.toFixed(1).replace('.', ',') + '% dari target';
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-track').setAttribute('aria-valuenow', pct.toFixed(0));
+            const sisa = Math.max(0, DANA_TARGET - DANA_TERKUMPUL);
+            document.getElementById('progress-remaining').textContent = `Masih dibutuhkan ${formatRupiah(sisa)} dari target ${formatRupiah(DANA_TARGET)}.`;
+            document.getElementById('progress-updated').textContent = DANA_DIPERBARUI ? `Diperbarui ${DANA_DIPERBARUI}.` : '';
+            document.getElementById('wakaf-progress').classList.remove('hidden');
+        }
+        renderWakafProgress();
+
+        function selectWakafPreset(sqm, btn) {
+            areaInput.value = sqm;
+            const total = Math.round(sqm * PRICE_PER_M2);
+            amountInput.value = total;
+            totalDisplay.textContent = formatRupiah(total);
+            setActivePreset(btn);
+        }
+
+        areaInput.addEventListener('input', () => {
+            setActivePreset(null);
+            const sqm = parseFloat(areaInput.value) || 0;
+            const total = Math.round(sqm * PRICE_PER_M2);
+            amountInput.value = total;
+            totalDisplay.textContent = formatRupiah(total);
+        });
+
+        amountInput.addEventListener('input', () => {
+            setActivePreset(null);
+            const val = parseInt(amountInput.value, 10) || 0;
+            totalDisplay.textContent = formatRupiah(val);
+            const equivalentSqm = (val / PRICE_PER_M2).toFixed(2);
+            areaInput.value = equivalentSqm;
+        });
+
+        function sendWakafWhatsApp() {
+            const donorName = document.getElementById('donor-name').value.trim() || 'Hamba Allah';
+            const amount = parseInt(amountInput.value, 10) || 0;
+            const area = parseFloat(areaInput.value) || 0;
+            const phone = document.getElementById('dkm-recipient').value;
+
+            const message = encodeURIComponent(
+`Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Saya *${donorName}* bermaksud menunaikan *Wakaf / Infaq Perluasan Lahan Masjid Jami At-Taufiq*:
+- Nominal: *${formatRupiah(amount)}*
+- Setara Luas Lahan: *± ${area} m²*
+- Tujuan Rekening: *BSI 7393750067 / QRIS Masjid At Taufiq*
+
+Mohon doa dan pencatatannya oleh pengurus DKM. Jazakumullahu khairan katsiran.`);
+
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // 6. FILTER JADWAL KAJIAN
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-emerald-800', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-600');
+                btn.classList.add('bg-emerald-800', 'text-white');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.kajian-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.day === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 7. RENDER DAFTAR KONTAK PENGURUS DKM (SESUAI FLYER RESMI)
+        const dkmContacts = [
+            { name: 'Ustadz Didi Imron R', displayPhone: '0878 4175 1512', waPhone: '6287841751512', role: 'Pengurus DKM & Panitia Wakaf' },
+            { name: 'Bpk Ibrahim', displayPhone: '0822 4635 8282', waPhone: '6282246358282', role: 'Pengurus DKM & Panitia Wakaf' },
+            { name: 'Ustadz H. Muh Hasbi', displayPhone: '0813 8991 5500', waPhone: '6281389915500', role: 'Pengurus DKM & Panitia Wakaf' },
+            { name: 'Bpk Jaenudin Akhmad', displayPhone: '0821 2336 8500', waPhone: '6282123368500', role: 'Pengurus DKM & Panitia Wakaf' },
+            { name: 'Ustadz Arif Ramadani', displayPhone: '0812 9612 5556', waPhone: '6281296125556', role: 'Pengurus DKM & Panitia Wakaf' },
+            { name: 'Bpk H. Wardana', displayPhone: '0821 1331 6254', waPhone: '6282113316254', role: 'Pengurus DKM & Panitia Wakaf' }
+        ];
+
+        const dkmGrid = document.getElementById('dkm-contacts-grid');
+        dkmContacts.forEach(person => {
+            const waText = encodeURIComponent(`Assalamu'alaikum ${person.name}, saya ingin bertanya / konfirmasi terkait informasi Masjid Jami At-Taufiq.`);
+            const item = document.createElement('div');
+            item.className = 'bg-slate-50 hover:bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl p-4 flex items-center justify-between gap-3 transition-all shadow-sm';
+            item.innerHTML = `
+                <div class="min-w-0">
+                    <h3 class="font-bold text-slate-900 text-sm truncate">${person.name}</h3>
+                    <p class="text-xs font-mono font-semibold text-emerald-800 mt-0.5">${person.displayPhone}</p>
+                    <span class="text-[11px] text-slate-500 block mt-0.5">${person.role}</span>
+                </div>
+                <a href="https://wa.me/${person.waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                   aria-label="Chat WhatsApp ${person.name}"
+                   class="shrink-0 inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp</span>
+                </a>
+            `;
+            dkmGrid.appendChild(item);
+        });
+        lucide.createIcons();
+
+        // 8. MODAL (Esc untuk menutup, fokus dikembalikan ke tombol pemicu)
+        let lastFocusedBeforeModal = null;
+        function openModal(id) {
+            lastFocusedBeforeModal = document.activeElement;
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            const closeBtn = modal.querySelector('button[aria-label="Tutup Modal"]');
+            if (closeBtn) closeBtn.focus();
+        }
+        function openQrisModal() { openModal('qris-modal'); }
+        function openFlyerModal() { openModal('flyer-modal'); }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            if (lastFocusedBeforeModal) lastFocusedBeforeModal.focus();
+        }
+        function closeModalOnBackdrop(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            ['qris-modal', 'flyer-modal'].forEach(id => {
+                if (!document.getElementById(id).classList.contains('hidden')) closeModal(id);
+            });
+        });
+    </script>
+</body>
+</html>
